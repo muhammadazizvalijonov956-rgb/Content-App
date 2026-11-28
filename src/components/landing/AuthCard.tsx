@@ -23,12 +23,11 @@ export function AuthCard({
   const [loadingProvider, setLoadingProvider] = useState<"google" | "email" | null>(null);
 
   const getCallbackUrl = () => {
-    const origin = window.location.origin;
-    const nextPath = selectedPlan
-      ? `/dashboard?plan=${encodeURIComponent(selectedPlan)}`
-      : "/dashboard";
-    return `${origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
-  };
+  if (selectedPlan) {
+    document.cookie = `contentapp_pending_plan=${encodeURIComponent(selectedPlan)}; path=/; max-age=600; SameSite=Lax; Secure`;
+  }
+  return `${window.location.origin}/auth/callback`;
+};
 
   const handleGoogleSignIn = async () => {
     setLoadingProvider("google");
