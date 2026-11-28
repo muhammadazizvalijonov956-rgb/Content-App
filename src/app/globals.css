@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #121110;
+  --color-surface: #1A1917;
+  --color-elevated: #23211E;
+  --color-ink: #F2EFE9;
+  --color-muted: #9E988E;
+  --color-subtle: #6D6860;
+  --color-accent: #D47353;
+  --color-accent-hover: #E08262;
+  --color-sand: #E5D3B3;
+
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+html,
+body {
+  background-color: #121110;
+  color: #F2EFE9;
+  overflow-x: hidden;
+}
+
+/* Subtle analog film grain overlay for tactile depth */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+}
