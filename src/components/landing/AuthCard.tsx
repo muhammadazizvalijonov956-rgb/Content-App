@@ -16,7 +16,6 @@ export function AuthCard({
   selectedPlan,
   onClearPlan,
 }: AuthCardProps) {
-  const supabase = createClient();
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [magicLinkSent, setMagicLinkSent] = useState(false);
@@ -30,6 +29,7 @@ export function AuthCard({
 };
 
   const handleGoogleSignIn = async () => {
+    const supabase = createClient();
     setLoadingProvider("google");
     setError(null);
 
@@ -57,9 +57,9 @@ export function AuthCard({
       return;
     }
 
+    const supabase = createClient();
     setLoadingProvider("email");
     setError(null);
-
     const { error: otpError } = await supabase.auth.signInWithOtp({
       email: trimmed,
       options: {
