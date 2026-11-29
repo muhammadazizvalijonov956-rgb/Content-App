@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -38,6 +39,17 @@ export default function RootLayout({
     >
       
       <body className="bg-canvas text-ink font-sans antialiased selection:bg-accent/30 selection:text-ink">
+      <Script
+  src="https://www.googletagmanager.com/gtm.js?id=GTM-K34DZ72F"
+  strategy="afterInteractive"
+/>
+<Script id="google-tag-init" strategy="afterInteractive">
+  {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  `}
+</Script>
         {children}
       </body>
     </html>
