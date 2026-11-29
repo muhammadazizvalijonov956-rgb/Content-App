@@ -123,6 +123,33 @@ export default function LandingPage() {
         <FaqSection />
       </main>
 
+      <section className="border-t border-ink/8 py-14">
+  <div className="mx-auto max-w-6xl px-6">
+    <div className="max-w-2xl space-y-3">
+      <p className="font-mono text-xs uppercase tracking-widest text-accent">
+        Data &amp; Privacy
+      </p>
+      <h2 className="font-serif text-2xl text-ink">
+        Why ContentApp requests Google sign-in
+      </h2>
+      <p className="text-sm leading-relaxed text-muted">
+        When you sign in with Google, ContentApp only requests your basic
+        account profile (name, email address, and profile photo) to create and
+        authenticate your studio account, save your video projects, and manage
+        your workspace. We do not access your Google Drive, Gmail, or other
+        Google services, and we never sell your data. Read our full{" "}
+        <a
+          href="/privacy"
+          className="text-ink underline underline-offset-4 hover:text-accent"
+        >
+          Privacy Policy
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+</section>
+
       <Footer />
     </div>
   );
